@@ -42,6 +42,7 @@
               {{ minecraft_container_network }}
           register: minecraft_network_deletion_result
           changed_when: minecraft_container_network in minecraft_network_deletion_result.stdout
+          failed_when: minecraft_network_deletion_result.rc != 0 and 'not found' not in minecraft_network_deletion_result.stderr
 
     - name: Ensure Minecraft Server path does not exist
       ansible.builtin.file:
