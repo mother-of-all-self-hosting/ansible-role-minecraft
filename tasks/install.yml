@@ -78,6 +78,9 @@
     mode: "0644"
   register: minecraft_systemd_service_result
 
+- name: Determine whether Minecraft Server container is stale
+  ansible.builtin.include_tasks: "{{ role_path }}/tasks/util/determine_container_staleness.yml"
+
 - name: Determine whether Minecraft Server needs a restart
   ansible.builtin.set_fact:
     minecraft_restart_necessary: >-
@@ -88,4 +91,5 @@
         or minecraft_network_creation_result_ansible_module.changed | default(false)
         or minecraft_network_creation_result_command.changed | default(false)
         or minecraft_systemd_service_result.changed | default(false)
+        or minecraft_container_stale | bool
       }}
