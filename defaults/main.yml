@@ -35,6 +35,12 @@ minecraft_container_image_registry_prefix: "{{ minecraft_container_image_registr
 minecraft_container_image_registry_prefix_upstream: "{{ minecraft_container_image_registry_prefix_upstream_default }}"
 minecraft_container_image_registry_prefix_upstream_default: docker.io/
 
+minecraft_container_image_self_build: false
+minecraft_container_image_self_build_name: "itzg/minecraft-server:{{ minecraft_container_image_self_build_repo_version }}"
+minecraft_container_image_self_build_repo: "https://github.com/itzg/docker-minecraft-server.git"
+minecraft_container_image_self_build_repo_version: "{{ minecraft_version if minecraft_version != 'latest' else 'master' }}"
+minecraft_container_image_self_build_src_files_path: "{{ minecraft_base_path }}/docker-src"
+
 # The base container network. It will be auto-created by this role if it doesn't exist already.
 minecraft_container_network: "{{ minecraft_identifier }}"
 
