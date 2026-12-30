@@ -29,4 +29,6 @@ traefik.http.services.{{ minecraft_identifier }}-{{ interface.name }}.loadbalanc
 
 {% endif %}
 
-{{ minecraft_container_labels_additional_labels }}
+{% for arg in minecraft_container_labels_additional_labels %}
+{{ arg }}
+{% endfor %}

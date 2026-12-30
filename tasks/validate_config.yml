@@ -70,13 +70,22 @@
           The names in `minecraft_web_interfaces` must be unique, because they
           are used to build the Traefik router and service names.
 
-    - name: Validate the Traefik settings used for the web interfaces
+    - name: Run if Traefik is enabled
       when: minecraft_container_labels_traefik_enabled | bool
-      ansible.builtin.assert:
-        that:
-          - minecraft_container_labels_traefik_docker_network | string | length > 0
-          - minecraft_container_labels_traefik_entrypoints | string | length > 0
-        fail_msg: >-
-          When `minecraft_web_interfaces` is set, both
-          `minecraft_container_labels_traefik_docker_network` and
-          `minecraft_container_labels_traefik_entrypoints` need to be set.
+      block:
+        - name: (Deprecation) Catch and report Minecraft Server labels for Traefik in the old string format
+          ansible.builtin.fail:
+            msg: >-
+              `minecraft_container_labels_additional_labels` now require a list of strings.
+              Replace `minecraft_container_labels_additional_labels: |` with `minecraft_container_labels_additional_labels_custom:` and make each label a list item.
+          when: "minecraft_container_labels_additional_labels | default([]) is string"
+
+        - name: Validate the Traefik settings used for the Minecraft Server web interfaces
+          ansible.builtin.assert:
+            that:
+              - minecraft_container_labels_traefik_docker_network | string | length > 0
+              - minecraft_container_labels_traefik_entrypoints | string | length > 0
+            fail_msg: >-
+              When `minecraft_web_interfaces` is set, both
+              `minecraft_container_labels_traefik_docker_network` and
+              `minecraft_container_labels_traefik_entrypoints` need to be set.

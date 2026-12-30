@@ -76,8 +76,8 @@ provisioner:
           - name: bluemap
             hostname: bluemap.example.com
             port: 8100
-        minecraft_container_labels_additional_labels: |
-          molecule.test/label=present
+        minecraft_container_labels_additional_labels_custom:
+          - molecule.test/label=present
   env:
     # Workaround for https://github.com/ansible/molecule/issues/4391
     ANSIBLE_ROLES_PATH: ${MOLECULE_PROJECT_DIRECTORY}/..:/.ansible/roles:/usr/share/ansible/roles:/etc/ansible/roles:~/.ansible/roles

@@ -93,7 +93,7 @@ minecraft_container_additional_volumes_custom: []
 # minecraft_container_labels_traefik_enabled controls whether labels to assist a Traefik reverse-proxy for web interfaces will be attached to the container.
 # See `../templates/labels.j2` for details.
 #
-# To inject your own other container labels, see `minecraft_container_labels_additional_labels`.
+# To inject your own other container labels, see `minecraft_container_labels_additional_labels_custom`.
 minecraft_container_labels_traefik_enabled: false
 minecraft_container_labels_traefik_docker_network: "{{ minecraft_container_network }}"
 minecraft_container_labels_traefik_entrypoints: web-secure
@@ -102,14 +102,15 @@ minecraft_container_labels_traefik_tls_certResolver: default  # noqa var-naming
 
 # minecraft_container_labels_additional_labels contains a multiline string with additional labels to add to the container label file.
 # See `../templates/labels.j2` for details.
+# To add your own custom labels, use `minecraft_container_labels_additional_labels_custom`
 #
 # Example:
-# minecraft_container_labels_additional_labels: |
-#   my.label=1
-#   another.label="here"
-#
-# TODO: Add labels for mc-router auto-discovery
-minecraft_container_labels_additional_labels: ""
+# minecraft_container_labels_additional_labels_custom:
+#   - my.label=1
+#   - another.label="here"
+minecraft_container_labels_additional_labels: "{{ minecraft_container_labels_additional_labels_auto + minecraft_container_labels_additional_labels_custom }}"
+minecraft_container_labels_additional_labels_auto: []
+minecraft_container_labels_additional_labels_custom: []
 
 # A list of extra arguments to pass to the container (`docker create` command)
 minecraft_container_extra_arguments: "{{ minecraft_container_extra_arguments_auto + minecraft_container_extra_arguments_custom }}"
