@@ -113,7 +113,7 @@ The following variables control the Traefik labels:
 - `minecraft_container_labels_traefik_enabled` — whether to attach the labels at all. Defaults to `false`.
 - `minecraft_container_labels_traefik_docker_network` — the network to put in the `traefik.docker.network` label. Defaults to `minecraft_container_network`.
 - `minecraft_container_labels_traefik_entrypoints` — the Traefik entrypoint(s) to attach the routers to. Defaults to `web-secure`.
-- `minecraft_container_labels_traefik_tls` — whether the routers use TLS. Defaults to `true`.
+- `minecraft_container_labels_traefik_tls` controls whether the routers use TLS. It defaults to `false` on the `web` entrypoint and `true` otherwise.
 - `minecraft_container_labels_traefik_tls_certResolver` — the certificate resolver for the routers. Defaults to `default`.
 
 When using the [MASH playbook](https://github.com/mother-of-all-self-hosting/mash-playbook), the container is attached to the Traefik network automatically when `minecraft_web_interfaces` is not empty, and the entrypoint and certificate resolver are already set. You only need to set `minecraft_web_interfaces` and configure the plugins.

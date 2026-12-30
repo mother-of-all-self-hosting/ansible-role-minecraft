@@ -109,7 +109,7 @@ minecraft_container_labels_additional_labels: ""
 minecraft_container_labels_traefik_enabled: false
 minecraft_container_labels_traefik_docker_network: "{{ minecraft_container_network }}"
 minecraft_container_labels_traefik_entrypoints: web-secure
-minecraft_container_labels_traefik_tls: true
+minecraft_container_labels_traefik_tls: "{{ minecraft_container_labels_traefik_entrypoints != 'web' }}"
 minecraft_container_labels_traefik_tls_certResolver: default  # noqa var-naming
 
 # A list of extra arguments to pass to the container (`docker create` command)
