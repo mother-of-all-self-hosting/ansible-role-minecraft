@@ -66,16 +66,6 @@ Two consequences are worth knowing about before you run a server anybody cares a
 
 Refer to [this page](https://docker-minecraft-server.readthedocs.io/en/latest/versions/minecraft/) on the documentation for details about versions.
 
-### Extending the configuration
-
-There are some additional things you may wish to configure about the service.
-
-Take a look at:
-
-- [`defaults/main.yml`](../defaults/main.yml) for some variables that you can customize via your `vars.yml` file. You can override settings (even those that don't have dedicated playbook variables) using the `minecraft_environment_variables_additional_variables` variable
-
-Refer to [the official documentation](https://docker-minecraft-server.readthedocs.io/en/latest/variables/) for a complete list of Minecraft Server's config options that you can put in `minecraft_environment_variables_additional_variables`.
-
 ### Exposing plugin web interfaces through Traefik (optional)
 
 Some plugins run a web server inside the Minecraft container. Examples are [BlueMap](https://bluemap.bluecolored.de/) and [Dynmap](https://github.com/webbukkit/dynmap), which serve an interactive map of the world.
@@ -108,20 +98,9 @@ Each entry needs:
 
 The role attaches one router and one service per entry to the container, and points the service at `port`. The interface is only reachable over the container network, so no host port is published for it.
 
-The following variables control the Traefik labels:
-
-- `minecraft_container_labels_traefik_enabled` — whether to attach the labels at all. Defaults to `false`.
-- `minecraft_container_labels_traefik_docker_network` — the network to put in the `traefik.docker.network` label. Defaults to `minecraft_container_network`.
-- `minecraft_container_labels_traefik_entrypoints` — the Traefik entrypoint(s) to attach the routers to. Defaults to `web-secure`.
-- `minecraft_container_labels_traefik_tls` controls whether the routers use TLS. It defaults to `false` on the `web` entrypoint and `true` otherwise.
-- `minecraft_container_labels_traefik_tls_certResolver` — the certificate resolver for the routers. Defaults to `default`.
-
 When using the [MASH playbook](https://github.com/mother-of-all-self-hosting/mash-playbook), the container is attached to the Traefik network automatically when `minecraft_web_interfaces` is not empty, and the entrypoint and certificate resolver are already set. You only need to set `minecraft_web_interfaces` and configure the plugins.
 
 Make sure the plugin's web server listens on all interfaces inside the container (`0.0.0.0`), rather than only on `127.0.0.1`, otherwise Traefik cannot reach it. Check the plugin's own configuration for its bind address; both BlueMap and Dynmap listen on all interfaces by default.
-
-> [!NOTE]
-> These labels are only for the web interfaces listed in `minecraft_web_interfaces`. Use `minecraft_container_labels_additional_labels` for any labels of your own; they are appended to the generated ones.
 
 ### Example configurations
 
@@ -165,6 +144,16 @@ minecraft_environment_variables_additional_variables: |
   SIMULATION_DISTANCE=16
   PLAYER_IDLE_TIMEOUT=0
 ```
+
+### Extending the configuration
+
+There are some additional things you may wish to configure about the service.
+
+Take a look at:
+
+- [`defaults/main.yml`](../defaults/main.yml) for some variables that you can customize via your `vars.yml` file. You can override settings (even those that don't have dedicated playbook variables) using the `minecraft_environment_variables_additional_variables` variable
+
+Refer to [the official documentation](https://docker-minecraft-server.readthedocs.io/en/latest/variables/) for a complete list of Minecraft Server's config options that you can put in `minecraft_environment_variables_additional_variables`.
 
 ## Installing
 
