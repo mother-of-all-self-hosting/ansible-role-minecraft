@@ -43,13 +43,14 @@
         - name: Assert the Traefik labels for the web interface were rendered
           ansible.builtin.assert:
             that:
-              - "traefik.enable=true in minecraft_labels"
-              - "traefik.docker.network=traefik in minecraft_labels"
-              - "traefik.http.routers.minecraft-bluemap.rule=Host(`bluemap.example.com`) in minecraft_labels"
-              - "traefik.http.routers.minecraft-bluemap.entrypoints=web-secure in minecraft_labels"
-              - "traefik.http.routers.minecraft-bluemap.tls=true in minecraft_labels"
-              - "traefik.http.routers.minecraft-bluemap.tls.certResolver=default in minecraft_labels"
-              - "traefik.http.services.minecraft-bluemap.loadbalancer.server.port=8100 in minecraft_labels"
+              - "'traefik.enable=true' in minecraft_labels.splitlines()"
+              - "'traefik.docker.network=traefik' in minecraft_labels.splitlines()"
+              - "'traefik.http.routers.minecraft-bluemap.rule=Host(`bluemap.example.com`)' in minecraft_labels.splitlines()"
+              - "'traefik.http.routers.minecraft-bluemap.service=minecraft-bluemap' in minecraft_labels.splitlines()"
+              - "'traefik.http.routers.minecraft-bluemap.entrypoints=web-secure' in minecraft_labels.splitlines()"
+              - "'traefik.http.routers.minecraft-bluemap.tls=true' in minecraft_labels.splitlines()"
+              - "'traefik.http.routers.minecraft-bluemap.tls.certResolver=default' in minecraft_labels.splitlines()"
+              - "'traefik.http.services.minecraft-bluemap.loadbalancer.server.port=8100' in minecraft_labels.splitlines()"
             fail_msg: |
               The Traefik labels for the web interface are missing or incorrect.
               Labels file:
@@ -61,7 +62,7 @@
         - name: Assert the user's additional labels were preserved
           ansible.builtin.assert:
             that:
-              - "molecule.test/label=present in minecraft_labels"
+              - "'molecule.test/label=present' in minecraft_labels.splitlines()"
             fail_msg: |
               The user's additional labels were dropped from the labels file.
               Labels file:
